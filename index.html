@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈昱良 / Ethan - 个人主页</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --bg-rgb: 0, 0, 0;
+            --fg: #ffffff;
+            --accent: #3b82f6;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: #0a0a0a;
+            --card-bg-rgb: 10, 10, 10;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --bg-rgb: 0, 0, 0;
+                --fg: #ffffff;
+                --accent: #60a5fa;
+                --muted: #94a3b8;
+                --border: rgba(255, 255, 255, 0.1);
+                --card-bg: #0a0a0a;
+                --card-bg-rgb: 10, 10, 10;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(var(--bg), 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--fg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--fg);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 14rem 0 10rem;
+            text-align: left;
+            position: relative;
+            background: transparent;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--fg);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--fg);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--card-bg);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 12rem 0;
+            position: relative;
+            background: transparent;
+            border-top: 1px solid var(--border);
+        }
+
+        section:first-of-type {
+            border-top: none;
+        }
+
+        #works, #dev, #plans, #contact {
+            background: transparent;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layouts */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            background: #111111;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .status-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            background: rgba(var(--accent), 0.1);
+            color: var(--accent);
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        /* Future Plans */
+        .plans-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .plan-item {
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card-bg);
+        }
+
+        .plan-item h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .plan-item p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 600px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero {
+                padding: 8rem 0 4rem;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">陈昱良 / Ethan</a>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#works">作品展示</a></li>
+                <li><a href="#dev">正在开发</a></li>
+                <li><a href="#plans">未来计划</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main id="home">
+        <section class="hero">
+            <div class="container">
+                <h1>陈昱良 / Ethan</h1>
+                <h2>欢迎来到我的个人网站</h2>
+                <p>这是一个正在搭建中的个人空间，主要用于展示我后续会持续更新的网页、工具和小项目。目前内容还在逐步完善中。</p>
+                <div class="btn-group">
+                    <a href="#works" class="btn btn-primary">查看内容</a>
+                    <a href="#dev" class="btn btn-secondary">了解更多</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="works">
+            <div class="container">
+                <div class="section-header">
+                    <h2>作品展示</h2>
+                    <p>这里将作为后续补充内容的框架，目前所有项目均在整理与测试中。</p>
+                </div>
+                <div class="works-grid">
+                    <div class="card">
+                        <span class="status-tag">项目测试中</span>
+                        <div class="card-title">项目占位 A</div>
+                        <div class="card-desc">内容整理中，相关功能正在进行初步测试与环境搭建。</div>
+                    </div>
+                    <div class="card">
+                        <span class="status-tag">页面测试中</span>
+                        <div class="card-title">项目占位 B</div>
+                        <div class="card-desc">页面结构已搭建，具体内容正在填充与优化中。</div>
+                    </div>
+                    <div class="card">
+                        <span class="status-tag">功能开发中</span>
+                        <div class="card-title">项目占位 C</div>
+                        <div class="card-desc">核心功能模块正在开发，后续将逐步开放演示。</div>
+                    </div>
+                    <div class="card">
+                        <span class="status-tag">即将更新</span>
+                        <div class="card-title">项目占位 D</div>
+                        <div class="card-desc">项目已进入最后整理阶段，敬请期待。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dev">
+            <div class="container">
+                <div class="section-header">
+                    <h2>正在开发</h2>
+                    <p>网站目前正处于持续更新与完善阶段。</p>
+                </div>
+                <div class="card" style="max-width: 800px;">
+                    <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted);">
+                        <li style="margin-bottom: 1rem;">个人网站整体架构正在持续优化，提升访问体验。</li>
+                        <li style="margin-bottom: 1rem;">更多交互功能正在测试中，将陆续上线。</li>
+                        <li>后续会逐步补充新的页面、实用工具以及个人实验项目。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="plans">
+            <div class="container">
+                <div class="section-header">
+                    <h2>未来计划</h2>
+                    <p>后续会陆续上线的内容方向与计划。</p>
+                </div>
+                <div class="plans-list">
+                    <div class="plan-item">
+                        <h4>实用小工具</h4>
+                        <p>计划开发一些提高效率的轻量级网页工具。</p>
+                    </div>
+                    <div class="plan-item">
+                        <h4>网页项目</h4>
+                        <p>探索更多有趣的网页交互与视觉实验。</p>
+                    </div>
+                    <div class="plan-item">
+                        <h4>个人产品</h4>
+                        <p>尝试将一些想法转化为完整的数字产品。</p>
+                    </div>
+                    <div class="plan-item">
+                        <h4>持续更新</h4>
+                        <p>更多内容正在筹备中，将保持长期更新。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>联系方式</h2>
+                    <p>如果您有任何建议或想法，欢迎通过以下方式联系。</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-links">
+                        <div class="contact-item">
+                            <span class="contact-label">邮箱</span>
+                            <a href="mailto:yuliangchen125@gmail.com" class="contact-value">yuliangchen125@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">社交平台</span>
+                            <span class="contact-value">WeChat: C9858107422</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 陈昱良 / Ethan. 正在建设中。</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll active link highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section, main');
+            const navItems = document.querySelectorAll('.nav-links a');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.style.color = 'var(--muted)';
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.style.color = 'var(--fg)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
